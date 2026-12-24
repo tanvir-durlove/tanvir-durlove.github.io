@@ -22,7 +22,7 @@
 <div class="legal">
 <p><a class="back" href="/nudgy/">&larr; Back to Nudgy</a></p>
 <h1>Privacy Policy — Nudgy</h1>
-<div class="meta">Last updated: December 13, 2026 &nbsp;·&nbsp; App: Nudgy — Things Get Done (Android) · Package: <code>com.nextgentool.nudgy</code> · Developer: NextGen Tool (<a href="mailto:nextgentoolbd@gmail.com">nextgentoolbd@gmail.com</a>)</div>
+<div class="meta">Last updated: December 24, 2026 &nbsp;·&nbsp; App: Nudgy — Things Get Done (Android) · Package: <code>com.nextgentool.nudgy</code> · Developer: NextGen Tool (<a href="mailto:nextgentoolbd@gmail.com">nextgentoolbd@gmail.com</a>)</div>
 
 <p>Nudgy ("we", "our", "the app") is a personal productivity app for tasks, reminders, calendar and focus time.
 This policy explains what data the app collects, why, and your choices. If you do not agree, please do not use the app.</p>
@@ -34,9 +34,9 @@ This policy explains what data the app collects, why, and your choices. If you d
   <li>Files you attach to tasks: stored only in the app's private storage on this device — never synced, never included in data exports, and excluded from Android backup and device transfer</li>
   <li>App settings and preferences</li>
 </ul>
-<p>Guest Mode needs no account, and your tasks, reminders and settings stay on your device.
-Chat is the exception: messages handled on your device stay on your device, but messages sent to Gemini
-for a reply are processed in the cloud by Google (see section 5).</p>
+<p>Guest Mode needs no account, and your tasks, reminders, settings and chat stay on your device.
+For signed-in users, chat messages that are not handled on the device may be sent to our chat
+service to generate a reply, as described in section 5.</p>
 
 <h2>2. Data synced when you sign in with Google</h2>
 <p>If you choose "Continue with Google", we store the following in our cloud database (Google Firebase / Firestore) so your data syncs across your devices:</p>
@@ -71,14 +71,36 @@ the shared tasks and schedules, the join-code record and each member's membershi
 </ul>
 
 <h2>5. AI features</h2>
-<p>Common commands ("add task…", "plan my day", Bengali equivalents) are handled entirely on your device.
-Other chat messages may be sent to Google's Gemini API to generate a reply. We do not sell your data or use it for advertising.</p>
-<p>When a message is sent to Gemini, it goes through Firebase AI Logic using a key held by us on Google's servers —
-our key is never stored in the app. The message is sent together with your recent chat history (the last 6 turns)
-so the reply has context. If you have signed in, a per-user daily usage counter is stored in Firestore
-(free and bonus turns used today) to enforce the free daily limit; guests have a local-only cap on their device
-and no counter is stored for them. Requests are accompanied by an App Check attestation (Play Integrity)
-so Google can verify they come from a genuine copy of the app. Google processes these messages under
+<p>Common commands ("add task…", "plan my day", Bengali equivalents) are handled entirely on your device,
+and guest chat also stays on your device — neither leaves the device. Other messages from signed-in users
+in Chat or Quick Add may be sent to our chat service to generate a reply.
+We do not sell your data or use it for advertising.</p>
+<div style="background:#fff7ed;border:1px solid #f0c9a6;border-radius:8px;padding:16px 20px;margin:16px 0;">
+<p><strong>What is sent to the chat service</strong></p>
+<p><strong>When a signed-in user's message is sent to the chat service, the following is sent with it:</strong></p>
+<ul>
+  <li><strong>the text of your message;</strong></li>
+  <li><strong>the names and times of your tasks and schedules for today and tomorrow;</strong></li>
+  <li><strong>your recent chat history, up to the last 4 entries;</strong></li>
+  <li><strong>the names of your groups and your role in each group (admin or member); and</strong></li>
+  <li><strong>the names of your templates.</strong></li>
+</ul>
+<p><strong>Attachments, your location and your contacts are not sent.</strong></p>
+</div>
+<p>The chat service runs on Cloudflare (Cloudflare Workers and Workers AI), which processes this data
+on our behalf as our processor, under
+<a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>.
+Your messages and task names are not stored on the server; they are used only to generate the reply.</p>
+<p>To enforce the free daily limit, we store a daily usage count (free and bonus turns used) linked to
+your account ID. These daily counts are automatically deleted after 90 days. A short-lived technical
+record used to prevent duplicate requests is deleted after 7 days. We also keep aggregate daily totals
+for the service as a whole; these contain no personal information.</p>
+<p>Some versions or configurations of the app may instead send chat messages to Google's Gemini through
+Firebase AI Logic, using a key held by us on Google's servers — our key is never stored in the app.
+In that case the message is sent together with your recent chat history (the last 6 turns), a per-user
+daily usage counter is stored in Firestore to enforce the free daily limit, and requests are accompanied
+by an App Check attestation (Play Integrity) so Google can verify they come from a genuine copy of the app.
+Google processes these messages under
 <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</p>
 <p>If you prefer, you may enter your own Gemini API key in the app's settings instead. Your key is stored only
 on your device and is used only to send your chat messages to Gemini.</p>
@@ -110,6 +132,7 @@ If the app crashes, Firebase Crashlytics sends us a crash report (device model, 
   <div class="links">
     <a href="/">All Apps</a>
     <a href="/nudgy/">Nudgy</a>
+    <a href="/nudgy/terms.html">Terms of Service</a>
     <a href="/nudgy/delete-account.html">Delete Account</a>
   </div>
   <p>© <span data-year>2026</span> NextGen Tool · <a href="mailto:nextgentoolbd@gmail.com">nextgentoolbd@gmail.com</a></p>
