@@ -34,9 +34,12 @@ This policy explains what data the app collects, why, and your choices. If you d
   <li>Files you attach to tasks: stored only in the app's private storage on this device — never synced, never included in data exports, and excluded from Android backup and device transfer</li>
   <li>App settings and preferences</li>
 </ul>
-<p>Guest Mode needs no account, and your tasks, reminders, settings and chat stay on your device.
-For signed-in users, chat messages that are not handled on the device may be sent to our chat
-service to generate a reply, as described in section 5.</p>
+<p>Guest Mode needs no account, and your tasks, reminders and settings stay on your device.
+Chat is the exception: if you are signed in, chat messages that need a reply are sent to our chat
+service, which runs on Cloudflare, together with a small amount of context from the app
+(see section 5 for exactly what is sent). On the new chat engine guests' chat is handled entirely
+on the device; the older chat path described in section 5 may send a guest's message to
+Google's Gemini instead.</p>
 
 <h2>2. Data synced when you sign in with Google</h2>
 <p>If you choose "Continue with Google", we store the following in our cloud database (Google Firebase / Firestore) so your data syncs across your devices:</p>
@@ -71,8 +74,9 @@ the shared tasks and schedules, the join-code record and each member's membershi
 </ul>
 
 <h2>5. AI features</h2>
-<p>Common commands ("add task…", "plan my day", Bengali equivalents) are handled entirely on your device,
-and guest chat also stays on your device — neither leaves the device. Other messages from signed-in users
+<p>Common commands ("add task…", "plan my day", Bengali equivalents) are handled entirely on your device.
+If you use the app as a guest, the new chat engine handles chat entirely on your device — nothing is
+sent anywhere. (The older chat path below is the exception.) Other messages from signed-in users
 in Chat or Quick Add may be sent to our chat service to generate a reply.
 We do not sell your data or use it for advertising.</p>
 <div style="background:#fff7ed;border:1px solid #f0c9a6;border-radius:8px;padding:16px 20px;margin:16px 0;">
@@ -81,7 +85,7 @@ We do not sell your data or use it for advertising.</p>
 <ul>
   <li><strong>the text of your message;</strong></li>
   <li><strong>the names and times of your tasks and schedules for today and tomorrow;</strong></li>
-  <li><strong>your recent chat history, up to the last 4 entries;</strong></li>
+  <li><strong>your recent chat history, up to the last 4 messages of the current conversation;</strong></li>
   <li><strong>the names of your groups and your role in each group (admin or member); and</strong></li>
   <li><strong>the names of your templates.</strong></li>
 </ul>
@@ -92,10 +96,11 @@ on our behalf as our processor, under
 <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's Privacy Policy</a>.
 Your messages and task names are not stored on the server; they are used only to generate the reply.</p>
 <p>To enforce the free daily limit, we store a daily usage count (free and bonus turns used) linked to
-your account ID. These daily counts are automatically deleted after 90 days. A short-lived technical
-record used to prevent duplicate requests is deleted after 7 days. We also keep aggregate daily totals
+your account ID. These daily counts are automatically deleted after about 90 days. A short-lived technical
+record used to prevent duplicate requests is deleted after about 7 days. We also keep aggregate daily totals
 for the service as a whole; these contain no personal information.</p>
-<p>Some versions or configurations of the app may instead send chat messages to Google's Gemini through
+<p>An older chat path may still handle some messages, including guests': those are sent to
+Google's Gemini through
 Firebase AI Logic, using a key held by us on Google's servers — our key is never stored in the app.
 In that case the message is sent together with your recent chat history (the last 6 turns), a per-user
 daily usage counter is stored in Firestore to enforce the free daily limit, and requests are accompanied
